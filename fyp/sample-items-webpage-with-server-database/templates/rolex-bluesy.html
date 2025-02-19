@@ -1,0 +1,41 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+    <meta charset="UTF-8">
+    <meta name="viewport" content="width=device-width, initial-scale=1.0">
+    <title>Rolex Submariner 'Bluesy' Watch</title>
+    <style>
+        .watch-details {
+            font-family: Arial, sans-serif;
+            max-width: 500px;
+            margin: auto;
+            padding: 20px;
+            border: 1px solid #ccc;
+            border-radius: 10px;
+            background-color: #f9f9f9;
+        }
+        img {
+            width: 200px;
+            height: auto;
+        }
+        h1 {
+            text-align: center;  /* Center the h1 */
+        }
+    </style>
+</head>
+<body>
+    <h1>Rolex Submariner 'Bluesy' Watch</h1>
+
+    {% if watch %}
+        <div class="watch-details">
+            <img src="{{ url_for('static', filename='images/fake-rolex1.png') }}" alt="Rolex Submariner 'Bluesy'">
+            <p><strong>Colour:</strong> {{ watch.colour }}</p>
+            <p><strong>Year Manufactured:</strong> {{ watch.yearManufactured }}</p>
+            <p><strong>Material:</strong> {{ watch.material }}</p>
+            <p><strong>Serial Number:</strong> {{ watch.serialNumber }}</p>
+        </div>
+    {% else %}
+        <p>Watch details not found.</p>
+    {% endif %}
+</body>
+</html>

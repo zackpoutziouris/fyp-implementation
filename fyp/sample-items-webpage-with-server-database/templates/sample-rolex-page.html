@@ -1,0 +1,32 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+    <meta charset="UTF-8">
+    <meta name="viewport" content="width=device-width, initial-scale=1.0">
+    <title>Sample Listings</title>
+    <style>
+        .watch-listing {
+            margin-bottom: 20px;
+        }
+        .watch-listing img {
+            width: 200px;
+            height: auto;
+        }
+    </style>
+</head>
+<body>
+    <h1>Sample Listings</h1>
+    
+    <!-- Rolex 16610 Submariner Watch -->
+    <div class="watch-listing" id="rolex-16610">
+        <h2>Rolex 16610 Submariner Watch</h2>
+        <img src="{{ url_for('static', filename='images/real-rolex1.jpg') }}" alt="Rolex 16610 Submariner Watch">
+    </div>
+
+    <!-- Rolex Submariner 'Bluesy' Blue Men's Watch -->
+    <div class="watch-listing" id="rolex-bluesy">
+        <h2>Rolex Submariner 'Bluesy' Blue Men's Watch</h2>
+        <img src="{{ url_for('static', filename='images/fake-rolex1.png') }}" alt="Rolex Submariner 'Bluesy' Blue Men's Watch">
+    </div>
+</body>
+</html>
