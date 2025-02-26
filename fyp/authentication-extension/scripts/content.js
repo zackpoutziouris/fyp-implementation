@@ -45,8 +45,10 @@ chrome.storage.local.get(['enabled'], async (result) => {
         qrCodeLink.id = `qr-code-link-${containerId}`;
         qrCodeLink.style.display = "block";
         qrCodeLink.style.marginTop = "10px";
-        qrCodeLink.style.color = "blue";
-        qrCodeLink.style.textDecoration = "underline";
+        qrCodeLink.style.marginBottom = "10px";
+        qrCodeLink.style.color = "green";
+        qrCodeLink.style.fontSize = "20px";
+        qrCodeLink.style.textDecoration = "none";
         qrCodeContainer.appendChild(qrCodeLink);
       }
 
@@ -65,7 +67,7 @@ chrome.storage.local.get(['enabled'], async (result) => {
 
       // Update the clickable URL
       qrCodeLink.href = qrCodeUrl;
-      qrCodeLink.innerText = "Click here if you can't scan the QR code";
+      qrCodeLink.innerText = "✅ - Item has been authenticated by a professional and has a certificate of authenticity.";
       qrCodeLink.target = "_blank";  // Open in a new tab
 
       console.log(`QR code and link updated for ${watchType}.`);
@@ -85,6 +87,22 @@ chrome.storage.local.get(['enabled'], async (result) => {
       console.log("Found Rolex Bluesy section");
       updateQrCode('rolex-bluesy', 'rolex-bluesy');
       setInterval(() => updateQrCode('rolex-bluesy', 'rolex-bluesy'), 3000);
+    }
+
+    // Check for Rolex Ladies and append a red warning message
+    const rolexLadiesContainer = document.getElementById("rolex-ladies");
+    if (rolexLadiesContainer) {
+      console.log("Found Rolex Ladies section - Marking as unauthenticated.");
+
+      let warningMessage = document.getElementById("rolex-ladies-warning");
+      if (!warningMessage) {
+        warningMessage = document.createElement("p");
+        warningMessage.id = "rolex-ladies-warning";
+        warningMessage.innerHTML = "❌ <strong style='color: red;'>This item has not been authenticated.</strong>";
+        warningMessage.style.fontSize = "18px";
+        warningMessage.style.marginTop = "10px";
+        rolexLadiesContainer.appendChild(warningMessage);
+      }
     }
 
   } else {
